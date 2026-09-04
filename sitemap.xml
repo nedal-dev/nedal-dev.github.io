@@ -1,26 +1,17 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
-  <url>
-    <loc>https://nedal-dev.github.io/</loc>
-    <lastmod>2025-08-08</lastmod>
-  </url>
-
-  <url>
-    <loc>https://nedal-dev.github.io/remove-music-from-video-ar/</loc>
-    <lastmod>2025-08-08</lastmod>
-  </url>
-
-  <url>
-    <loc>https://nedal-dev.github.io/bmi-calculator-extension/</loc>
-    <lastmod>2025-08-11</lastmod>
-  </url>
-
-  <!-- الصفحة الجديدة: أداة تصغير الصور إلى 1 ميجا -->
-  <url>
-    <loc>https://nedal-dev.github.io/image-to-1mb/</loc>
-    <lastmod>2025-09-11</lastmod>
-  </url>
-
-  <!-- أضف روابط أي صفحات جديدة هنا -->
+<url><loc>https://nedal-dev.github.io/</loc><lastmod>2026-09-04</lastmod></url>
+<url><loc>https://nedal-dev.github.io/guides/bmi-result-guide/</loc><lastmod>2026-09-04</lastmod></url>
+<url><loc>https://nedal-dev.github.io/guides/speech-music-separation/</loc><lastmod>2026-09-04</lastmod></url>
+<url><loc>https://nedal-dev.github.io/guides/phone-screen-usb-wifi/</loc><lastmod>2026-09-04</lastmod></url>
+<url><loc>https://nedal-dev.github.io/guides/snapchat-chat-recovery/</loc><lastmod>2026-09-04</lastmod></url>
+<url><loc>https://nedal-dev.github.io/pdfs/idraaak-bmi-result-guide.pdf</loc><lastmod>2026-09-04</lastmod></url>
+<url><loc>https://nedal-dev.github.io/pdfs/idraaak-speech-music-separation-guide.pdf</loc><lastmod>2026-09-04</lastmod></url>
+<url><loc>https://nedal-dev.github.io/pdfs/idraaak-phone-screen-usb-wifi-guide.pdf</loc><lastmod>2026-09-04</lastmod></url>
+<url><loc>https://nedal-dev.github.io/pdfs/idraaak-snapchat-chat-recovery-guide.pdf</loc><lastmod>2026-09-04</lastmod></url>
+<url><loc>https://nedal-dev.github.io/remove-music-from-video-ar/</loc></url>
+<url><loc>https://nedal-dev.github.io/scrcpy-helper-ar/</loc></url>
+<url><loc>https://nedal-dev.github.io/router-login-ar/</loc></url>
+<url><loc>https://nedal-dev.github.io/image-to-1mb/</loc></url>
+<url><loc>https://nedal-dev.github.io/bmi-calculator-extension/</loc></url>
 </urlset>
-
