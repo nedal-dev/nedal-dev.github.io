@@ -1,0 +1,109 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>حاسبة حجم الفيديو ومعدل البت قبل الضغط | إدراك</title>
+  <meta name="description" content="احسب معدل البت المناسب للوصول إلى حجم فيديو محدد، أو قدّر حجم الفيديو من مدته ومعدل البت. حاسبة عربية مجانية تراعي الصوت وهامش التصدير دون رفع ملفاتك.">
+  <meta name="robots" content="index, follow">
+  <link rel="canonical" href="https://idraaak-video-planner.onrender.com/">
+  <meta property="og:url" content="https://idraaak-video-planner.onrender.com/">
+  <meta name="theme-color" content="#123f46">
+  <meta property="og:type" content="website">
+  <meta property="og:locale" content="ar_AR">
+  <meta property="og:title" content="حاسبة حجم الفيديو ومعدل البت قبل الضغط | إدراك">
+  <meta property="og:description" content="كم ميجابايت سيصبح الفيديو؟ احسب الحجم ومعدل البت مع احتساب الصوت وهامش تخطيط تختاره بنفسك.">
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="style.css">
+  <script src="calc.js" defer></script>
+  <script src="app.js" defer></script>
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"WebApplication","name":"حاسبة حجم الفيديو ومعدل البت — إدراك","applicationCategory":"UtilitiesApplication","operatingSystem":"Any","inLanguage":"ar","isAccessibleForFree":true,"offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"description":"حاسبة لتقدير حجم الفيديو أو معدل البت المطلوب من المدة والصوت وهامش التخطيط، دون رفع ملفات.","url":"https://idraaak-video-planner.onrender.com/"}</script>
+</head>
+<body>
+<a class="skip" href="#calculator">انتقل إلى الحاسبة</a>
+<header class="header wrap">
+  <div class="brand"><span class="brand-mark" aria-hidden="true">إ</span><strong>إدراك</strong><span class="brand-caption">أدوات الفيديو</span></div>
+  <nav aria-label="التنقل"><a href="#method">طريقة الحساب</a><a href="#questions">أسئلة شائعة</a></nav>
+</header>
+<main class="wrap">
+  <section class="intro">
+    <p class="eyebrow">خطّط للحجم قبل التصدير</p>
+    <h1>حاسبة حجم الفيديو ومعدل البت</h1>
+    <p>تساعدك حاسبة حجم الفيديو على تحديد معدل البت من مدة المقطع والحجم الذي تريده قبل الضغط. أو اعكس الحساب لتقدير الحجم من إعدادات التصدير.</p>
+  </section>
+  <section class="workspace" id="calculator" aria-label="حاسبة حجم الفيديو">
+    <form id="planner" class="panel form-panel">
+      <fieldset class="mode-switch"><legend class="sr-only">ما الذي تريد حسابه؟</legend>
+        <label><input type="radio" name="mode" value="target" checked><span>لدي حجم مستهدف</span></label>
+        <label><input type="radio" name="mode" value="estimate"><span>لدي معدل بت</span></label>
+      </fieldset>
+      <div class="form-content">
+        <fieldset class="duration"><legend>١. ما مدة الفيديو؟</legend><div class="two-fields">
+          <label for="minutes">دقائق<input id="minutes" type="number" min="0" max="1440" step="1" value="3" inputmode="numeric" required></label>
+          <label for="seconds">ثوانٍ<input id="seconds" type="number" min="0" max="59" step="1" value="0" inputmode="numeric" required></label>
+        </div></fieldset>
+        <div class="field-group" id="target-fields">
+          <label for="target">٢. الحجم المطلوب بالميجابايت <span dir="ltr">(MB)</span></label>
+          <input id="target" type="number" min="0.01" max="1000000" step="any" value="50" inputmode="decimal" required aria-describedby="target-help">
+          <div class="presets" aria-label="أحجام تجريبية"><button type="button" data-size="25">25 MB</button><button type="button" data-size="50">50 MB</button><button type="button" data-size="100">100 MB</button></div>
+          <p class="hint" id="target-help">هذه أمثلة قابلة للتعديل، وليست حدود إرسال معتمدة لأي تطبيق.</p>
+        </div>
+        <div class="field-group" id="bitrate-fields" hidden>
+          <label for="bitrate">٢. معدل بت الفيديو <span dir="ltr">(kbps)</span></label>
+          <input id="bitrate" type="number" min="1" max="1000000" step="any" value="2000" inputmode="decimal" disabled required aria-describedby="bitrate-help">
+          <p class="hint" id="bitrate-help">أدخل معدل الفيديو وحده. إذا كان مكتوبًا Mbps فاضربه في 1000.</p>
+        </div>
+        <div class="two-fields options">
+          <label for="audio">٣. معدل بت الصوت<select id="audio"><option value="0">بدون صوت</option><option value="64">64 kbps</option><option value="96">96 kbps</option><option value="128" selected>128 kbps</option><option value="192">192 kbps</option><option value="256">256 kbps</option><option value="320">320 kbps</option></select></label>
+          <label for="margin">هامش التخطيط<select id="margin" aria-describedby="margin-help"><option value="0">بدون هامش</option><option value="5" selected>5% من الحجم النهائي</option><option value="10">10% من الحجم النهائي</option></select></label>
+        </div>
+        <p class="hint" id="margin-help">نحجز الهامش لبيانات الحاوية وفروق التصدير. النسبة اختيار تخطيطي وليست قياسًا فعليًا لملفك.</p>
+        <button class="primary" type="submit">احسب إعدادات الفيديو</button>
+        <p class="privacy">حساب محلي في متصفحك. لا تحتاج إلى اختيار الفيديو أو رفعه.</p>
+      </div>
+    </form>
+    <div class="result-column">
+      <section class="result-card" aria-labelledby="result-heading">
+        <div class="result-top"><h2 id="result-heading">إعدادات مقترحة للحجم المستهدف</h2><span class="tag">تقدير</span></div>
+        <div id="error" role="alert" hidden></div>
+        <div id="result" aria-live="polite" aria-atomic="true">
+          <p id="result-label">معدل بت الفيديو</p>
+          <div class="big-value" dir="ltr"><strong id="main-value">1,983</strong><span id="main-unit">kbps</span></div>
+          <p class="result-caption" id="result-caption">لفيديو مدته 3 دقائق وحجم مستهدف 50 MB</p>
+          <dl class="result-details"><div><dt id="detail-one-label">بصيغة Mbps</dt><dd id="detail-one" dir="ltr">1.983</dd></div><div><dt>الصوت</dt><dd id="audio-value" dir="ltr">128 kbps</dd></div><div><dt>هامش التخطيط</dt><dd id="margin-value">5%</dd></div></dl>
+          <div class="distribution" role="img" id="distribution" aria-label="توزيع الحجم بين الفيديو والصوت والهامش"><span id="video-bar"></span><span id="audio-bar"></span><span id="margin-bar"></span></div>
+          <div class="distribution-labels"><span><i class="video-dot"></i>فيديو <b id="video-size" dir="ltr">44.62 MB</b></span><span><i class="audio-dot"></i>صوت <b id="audio-size" dir="ltr">2.88 MB</b></span><span><i class="margin-dot"></i>هامش <b id="reserve-size" dir="ltr">2.50 MB</b></span></div>
+        </div>
+      </section>
+      <aside class="next-step" id="next-step"><h3>كيف تستخدم الرقم؟</h3><p id="advice">ضع معدل الفيديو المحسوب في خانة Average Bitrate أو Video Bitrate، واضبط الصوت على القيمة نفسها التي اخترتها هنا. افحص حجم الملف وجودته بعد التصدير.</p></aside>
+      <button type="button" id="copy" class="copy-button">نسخ ملخص الإعدادات</button><p class="copy-status" id="copy-status" role="status"></p>
+      <p class="result-limit">الحاسبة لا تضغط الفيديو ولا تقيس جودته. الترميز والمحتوى وإعدادات برنامج التصدير تؤثر في النتيجة الفعلية.</p>
+    </div>
+  </section>
+  <noscript><p class="notice">فعّل JavaScript لتشغيل الحاسبة. الأرقام المعروضة مثال لفيديو مدته 3 دقائق وحجم مستهدف 50 MB مع صوت 128 kbps وهامش 5%.</p></noscript>
+  <section class="article-callout" aria-labelledby="choose-tool">
+    <div><p class="eyebrow">الخطوة التالية: ضغط الملف</p><h2 id="choose-tool">عرفت الإعدادات، أين تطبّقها؟</h2><p>بعض أدوات الضغط تقبل حجمًا مستهدفًا، وأخرى تتيح تعديل معدل البت أو تختار الإعدادات تلقائيًا. قارن الخيارات بحسب التحكم المتاح، والخصوصية، وحدود الاستخدام المجاني.</p></div>
+    <a href="https://idraaak.com/%D8%B6%D8%BA%D8%B7-%D8%A7%D9%84%D9%81%D9%8A%D8%AF%D9%8A%D9%88-%D8%A3%D9%88%D9%86-%D9%84%D8%A7%D9%8A%D9%86/">مقارنة مواقع ضغط الفيديو أونلاين في إدراك</a>
+  </section>
+  <div class="reading-grid">
+    <section class="reading" id="method"><h2>كيف نحسب حجم الفيديو؟</h2>
+      <p>تعتمد حاسبة حجم الفيديو على مدة المقطع ومجموع معدلي بت الفيديو والصوت. الدقة مثل 1080p لا تكفي وحدها لحساب الحجم: يمكن لمقطعين بالدقة والمدة نفسيهما أن يختلفا في الحجم بسبب اختلاف الترميز ومعدل البت.</p>
+      <p>للحساب الأساسي بالوحدات العشرية، نجمع معدل الفيديو والصوت بالكيلوبت في الثانية، ثم نضرب في المدة بالثواني ونقسم على 8000. الناتج هو حجم بيانات الصوت والفيديو بالميجابايت قبل إضافة هامش التخطيط.</p>
+      <div class="formula" dir="ltr">MB = (video kbps + audio kbps) × seconds ÷ 8000</div>
+      <p>في وضع الحجم المستهدف، نخصم الهامش أولًا ثم نحسب معدل البت المتاح ونطرح منه حصة الصوت. نقرّب معدل الفيديو إلى الأسفل لأقرب kbps. وإذا استهلك الصوت وحده الميزانية، نوضح أن الحجم لا يكفي بدل عرض رقم مضلل.</p>
+      <h3>مثال يمكنك تعديله</h3><p>لفيديو مدته 3 دقائق نريد تقريبه من 50 MB، نترك 2.5 MB كهامش 5%. عند اختيار صوت بمعدل 128 kbps، تبقى للفيديو ميزانية تساوي نحو 1983 kbps. هذا رقم للبدء بالتصدير، ولا يعني أن المقطع سيحتفظ بجودة معينة.</p>
+      <p>في الوضع العكسي نقدر بيانات الفيديو والصوت، ثم نقسمها على النسبة المتبقية بعد الهامش. مثلًا، عند هامش 5% تمثل بيانات المسارين 95% من الحجم التخطيطي النهائي.</p>
+    </section>
+    <section class="reading" id="questions"><h2>قبل تقليل حجم الفيديو</h2>
+      <details open><summary>هل تقليل معدل البت يقلل الجودة دائمًا؟</summary><p>قد تقل التفاصيل أو تظهر تشوهات عندما لا يكفي المعدل للمشهد. الحركة الكثيرة والنصوص الصغيرة تحتاج إلى انتباه عند المعاينة. جرّب إعداداتك على مقطع قصير، ثم راجع الوجوه والكتابة والمشاهد السريعة قبل تصدير الفيديو كاملًا.</p></details>
+      <details><summary>لماذا يختلف الحجم النهائي عن الحاسبة؟</summary><p>النتيجة مبنية على متوسط معدل البت الذي أدخلته. قد يختلف المتوسط الفعلي، وتضيف الحاوية بيانات أخرى. وإذا استخدمت وضع الجودة الثابتة مثل CRF أو RF، يختار المرمّز معدل البت حسب المحتوى، لذلك لا يمكن توقع الحجم من قيمة الجودة وحدها.</p></details>
+      <details><summary>هل أستخدم الرقم في خانة الفيديو أم المعدل الإجمالي؟</summary><p>نتيجة وضع الحجم المستهدف هي معدل الفيديو وحده بعد حجز حصة الصوت. لا تضعها كإجمالي للمسارين. في وضع تقدير الحجم أدخل معدل الفيديو فقط، ثم اختر معدل الصوت بشكل منفصل حتى لا يُحسب مرتين.</p></details>
+      <details><summary>ما الفرق بين MB وMbps وkbps؟</summary><p>MB وحدة لحجم الملف، أما Mbps وkbps فوحدتان لمعدل نقل البيانات أو ترميزها في الثانية. تستخدم هذه الحاسبة 1 MB = 1,000,000 بايت و1 Mbps = 1000 kbps. قد يعرض نظامك الحجم بوحدة MiB المختلفة عن MB.</p></details>
+      <details><summary>ماذا أفعل إذا أصبح معدل الفيديو منخفضًا جدًا؟</summary><p>ارفع الحجم المستهدف أو احذف المقاطع غير الضرورية لتقليل المدة. ويمكن تجربة دقة أقل إن كانت مناسبة للمشاهدة. لا تخفض الصوت لمجرد الوصول إلى رقم صغير إذا كان وضوح الحوار مهمًا.</p></details>
+      <details><summary>هل تُرسل الأداة الفيديو أو الأرقام إلى خادم؟</summary><p>لا تطلب الحاسبة ملف فيديو أصلًا، وتجري العمليات الحسابية داخل الصفحة دون إرسال المدخلات أو حفظها. تُصفّر المدخلات عند إعادة تحميل الصفحة. روابط القراءة الخارجية تفتح المواقع المذكورة عند الضغط عليها.</p></details>
+    </section>
+  </div>
+  <footer><p>أداة مجانية من إدراك للتخطيط قبل تصدير الفيديو.</p><p>مراجع تقنية: <a href="https://handbrake.fr/docs/en/latest/technical/video-cq-vs-abr.html" lang="en">HandBrake: Quality vs Bitrate</a> · <a href="https://ffmpeg.org/ffmpeg.html" lang="en">FFmpeg Documentation</a></p></footer>
+</main>
+</body>
+</html>
