@@ -1,0 +1,109 @@
+.ocr-hero {
+  padding-bottom: 12px;
+}
+
+.ocr-hero .actions,
+.ocr-actions {
+  margin-top: 16px;
+}
+
+.ocr-panel > h2 {
+  margin-top: 0;
+}
+
+.ocr-fields,
+.ocr-result {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 14px;
+}
+
+.ocr-result {
+  margin: 12px 0 0;
+}
+
+.ocr-panel :is(label, figcaption, summary) {
+  display: block;
+  font-weight: 750;
+  margin-bottom: 6px;
+}
+
+.ocr-panel :is(input, select, textarea) {
+  width: 100%;
+  min-width: 0;
+  padding: 8px 10px;
+  border: 1px solid #8396ad;
+  border-radius: 9px;
+  color: var(--ink);
+  background: #fff;
+  font: inherit;
+}
+
+.ocr-panel textarea {
+  display: block;
+  margin-bottom: 12px;
+  resize: vertical;
+  unicode-bidi: plaintext;
+}
+
+.ocr-panel button {
+  font-family: inherit;
+  font-size: inherit;
+  cursor: pointer;
+}
+
+.ocr-panel button:disabled {
+  opacity: .6;
+  cursor: default;
+}
+
+.ocr-panel summary {
+  display: list-item;
+  cursor: pointer;
+}
+
+.ocr-panel :focus-visible,
+.ocr-hero a:focus-visible {
+  outline: 3px solid var(--blue);
+  outline-offset: 3px;
+}
+
+.ocr-hint,
+.ocr-status {
+  color: var(--muted);
+  margin: 4px 0 0;
+  font-size: .92em;
+}
+
+.ocr-status {
+  min-height: 1.9em;
+  margin-top: 10px;
+}
+
+.ocr-preview {
+  margin: 0;
+}
+
+.ocr-preview img {
+  display: block;
+  width: 100%;
+  height: auto;
+  max-height: 360px;
+  object-fit: contain;
+  background: #f4f8fc;
+  border-radius: 6px;
+}
+
+.ocr-example-text {
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+  font: inherit;
+  margin-bottom: 0;
+}
+
+@media (max-width: 680px) {
+  .ocr-fields,
+  .ocr-result {
+    grid-template-columns: 1fr;
+  }
+}
