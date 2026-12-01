@@ -8,7 +8,8 @@
   <link rel="canonical" href="https://nedal-dev.github.io/tools/resize-image-640x480/">
   <link rel="stylesheet" href="/assets/tool-article.css">
   <style>
-    .example img { border-radius: .25rem; box-shadow: 0 0 0 1px #d8dee4; }
+    .source-image { max-width: 32rem; margin-inline: auto; }
+    .source-image img, .example img { display: block; width: 100%; height: auto; border-radius: .25rem; box-shadow: 0 0 0 1px #d8dee4; }
   </style>
 </head>
 <body>
@@ -65,7 +66,10 @@
       <section aria-labelledby="examples">
         <h2 id="examples">قبل وبعد على نفس الصورة</h2>
         <p>استخدمنا رسمًا أفقيًا أصليًا بأبعاد <bdi>1200×600</bdi> بكسل، فيه بيتان قرب الطرفين. جرّبنا الحواف والقص على المقاس الأفقي حتى يظهر الفرق، وتركنا خيار التكبير معطّلًا.</p>
-        <p><a href="examples/fixed-size-original.jpg" download>نزّل الصورة الأصلية للتجربة</a>.</p>
+        <figure class="source-image">
+          <img src="examples/fixed-size-original.jpg" width="1200" height="600" loading="lazy" alt="الرسم الأصلي أفقي وعريض. يظهر الجبل في الوسط وبيت قرب كل طرف.">
+          <figcaption><strong>قبل تغيير المقاس.</strong> <a href="examples/fixed-size-original.jpg" download>نزّل الصورة الأصلية للتجربة</a>.</figcaption>
+        </figure>
         <div class="example">
           <figure>
             <a href="examples/640x480-white-padding.jpg"><img src="examples/640x480-white-padding.jpg" width="640" height="480" loading="lazy" alt="الصورة الأفقية الناتجة بحواف بيضاء أعلى الرسم وأسفله. البيتان ظاهران كاملين."></a>
