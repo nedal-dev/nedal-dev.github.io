@@ -4,11 +4,10 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>تحويل الصورة إلى نص عربي | أداة إدراك</title>
-  <meta name="description" content="أداة لتحويل صورة JPG أو PNG إلى نص عربي يمكنك تعديله ونسخه. جرّب بصورة جاهزة أو اقرأ النص من صورتك داخل المتصفح.">
+  <meta name="description" content="شاهد مثالًا يوضّح استخراج النص العربي من صورة واستخدم أداة إدراك لتحويل صور JPG وPNG إلى نص قابل للتعديل والنسخ.">
   <link rel="canonical" href="https://nedal-dev.github.io/tools/image-to-text-arabic/">
   <link rel="stylesheet" href="/assets/guides.css">
   <link rel="stylesheet" href="ocr.css">
-  <script defer src="ocr.js"></script>
 </head>
 <body>
   <header class="wrap top">
@@ -17,57 +16,19 @@
   <main class="wrap">
     <section class="hero ocr-hero" aria-labelledby="page-title">
       <h1 id="page-title">تحويل الصورة إلى نص عربي</h1>
-      <p class="lead">أداة تستخرج النص العربي من صور JPG وPNG وتتيح لك تعديله ونسخه داخل المتصفح.</p>
+      <p class="lead">أداة على إدراك لاستخراج النص العربي من صور JPG وPNG وتعديله ونسخه داخل المتصفح.</p>
       <div class="actions">
-        <a class="btn secondary" href="https://idraaak.com/image-to-text-arabic/?utm_source=nedal-dev.github.io&amp;utm_medium=referral&amp;utm_campaign=github_pages_tools&amp;utm_content=image_to_text_arabic">جرّب نسخة إدراك مع القص والتدوير</a>
+        <a class="btn primary" href="https://idraaak.com/image-to-text-arabic/?utm_source=nedal-dev.github.io&amp;utm_medium=referral&amp;utm_campaign=github_pages_tools&amp;utm_content=image_to_text_arabic">حوّل صورتك إلى نص عربي على إدراك</a>
       </div>
     </section>
 
-    <section class="panel ocr-panel" aria-labelledby="tool-title">
-      <h2 id="tool-title">استخرج النص</h2>
-      <noscript><p>يتطلّب استخراج النص تفعيل JavaScript. يمكنك الاطّلاع على المثال أسفل الأداة.</p></noscript>
-      <div id="ocr-controls" hidden>
-        <div class="ocr-fields">
-          <div>
-            <label for="ocr-file">اختر صورة</label>
-            <input id="ocr-file" type="file" accept="image/jpeg,image/png" aria-describedby="ocr-limit">
-            <p id="ocr-limit" class="ocr-hint">صورة واحدة حتى 8 ميبيبايت و12 مليون بكسل.</p>
-          </div>
-          <div>
-            <label for="ocr-language">لغة النص</label>
-            <select id="ocr-language">
-              <option value="ara">عربي</option>
-              <option value="ara+eng">عربي وإنجليزي</option>
-            </select>
-          </div>
-        </div>
-        <div class="actions ocr-actions">
-          <button class="btn primary" id="ocr-run" type="button" disabled>استخرج النص</button>
-          <button class="btn secondary" id="ocr-sample" type="button">جرّب الصورة الجاهزة</button>
-          <button class="btn secondary" id="ocr-clear" type="button" disabled>امسح الصورة والنص</button>
-        </div>
-        <p id="ocr-status" class="ocr-status" role="status" aria-atomic="true"></p>
-        <div class="two-col ocr-result">
-          <figure class="mini ocr-preview" id="ocr-preview" hidden>
-            <figcaption>الصورة المختارة</figcaption>
-            <img id="ocr-image" alt="معاينة الصورة المختارة">
-          </figure>
-          <div class="mini">
-            <label for="ocr-text">النص المستخرج</label>
-            <textarea id="ocr-text" dir="auto" rows="5" spellcheck="false" placeholder="يظهر النص هنا بعد الاستخراج"></textarea>
-            <button class="btn secondary" id="ocr-copy" type="button" disabled>انسخ النص</button>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <section class="panel ocr-panel" aria-labelledby="example-title">
-      <h2 id="example-title">مثال قبل القراءة وبعدها</h2>
-      <p>هذه صورة اختبار من إعداد إدراك مع النص الناتج عند تشغيل الأداة بوضع عربي.</p>
-      <div class="two-col ocr-result">
+    <section class="panel ocr-example" aria-labelledby="example-title">
+      <h2 id="example-title">صورة الاختبار والنص المستخرج</h2>
+      <p>هذه صورة اختبار من إعداد إدراك مع النص الذي ظهر عند قراءتها آليًا في الوضع العربي.</p>
+      <div class="two-col">
         <figure class="mini ocr-preview">
-          <figcaption>صورة الاختبار</figcaption>
-          <img src="library-note.png" width="820" height="340" loading="lazy"
+          <figcaption>الصورة الأصلية</figcaption>
+          <img src="library-note.png" width="820" height="340"
                alt="صورة اختبار لموعد زيارة المكتبة يوم الخميس الساعة العاشرة">
         </figure>
         <div class="mini">
@@ -77,23 +38,11 @@
 أحضر بطاقة المكتبة</pre>
         </div>
       </div>
-    </section>
-
-    <section class="panel ocr-panel" aria-labelledby="tips-title">
-      <h2 id="tips-title">إذا كانت النتيجة ناقصة</h2>
-      <ul>
-        <li>إذا كانت الحروف صغيرة، قصّ الجزء المطلوب على جهازك ثم اقرأه بالحجم الأصلي.</li>
-        <li>إذا كان النص يجمع العربية والإنجليزية، اختر «عربي وإنجليزي» قبل القراءة.</li>
-        <li>راجع الأسماء والأرقام بالنظر إلى الصورة، خاصة إذا كان النص مطموسًا أو مكتوبًا بخط اليد.</li>
-      </ul>
-      <details>
-        <summary>أين تُعالَج صورتي؟</summary>
-        <p>تجري القراءة داخل المتصفح باستخدام Tesseract.js. تحتاج الأداة إلى اتصال بالإنترنت لتنزيل المحرّك ونماذج اللغة من jsDelivr. تبقى الصورة والنص في الصفحة إلى أن تمسحهما أو تغادرها.</p>
-      </details>
+      <p class="notice">إذا كانت الحروف صغيرة، قصّ الجزء المطلوب قبل القراءة، ثم راجع الأسماء والأرقام بالنظر إلى الصورة.</p>
     </section>
   </main>
   <footer>
-    <div class="wrap"><a href="https://github.com/nedal-dev/nedal-dev.github.io/tree/main/tools/image-to-text-arabic">مصدر الأداة على GitHub</a></div>
+    <div class="wrap"><a href="https://github.com/nedal-dev/nedal-dev.github.io/tree/main/tools/image-to-text-arabic">مصدر الصفحة على GitHub</a></div>
   </footer>
 </body>
 </html>
